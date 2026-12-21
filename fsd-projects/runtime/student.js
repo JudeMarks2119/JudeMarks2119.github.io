@@ -21,23 +21,47 @@ function moveScenery() {
 
 function generateLevel() {
   // TODO 3: Generate the current level's game objects
-    for (let i = 0; i < currentLevel.gameObjects.length; i++) {
-      let currentObject = currentLevel.gameObjects[i];
-      create(currentObject);
-      console.log(currentObject.type, currentObject.kind);
+  for (var i = 0; i < gameObjects.length; i++) {
+    var currentObject = gameObjects[i];
+    create(currentObject);
+    console.log(currentObject.type, currentObject.kind);
   }
 }
 
 function create(obj) {
   // TODO 4: Create a game object based on its type and kind
+  if (obj.type === "obstacle") {
+    makeObstacle(obj);
+  } else if (obj.type === "enemy") {
+    makeEnemy(obj);
+  } else if (obj.type === "powerup") {
+    makePowerup(obj);
+  } else if (obj.type === "goal") {
+    makeGoal(obj);
+  } else if (obj.type === "platform") {
+    makePlatform(obj);
+  }
 }
 
 function filterObjects(type) {
   // TODO 5: Return only the game objects of the specified type
+  var matchingObjects = [];
+
+  for (var i = 0; i < gameObjects.length; i++) {
+    var currentObject = gameObjects[i];
+    if (currentObject.type === type) {
+      matchingObjects.push(currentObject);
+    }
+  }
+  return matchingObjects;
 }
 
 function moveGameObjects(objectList) {
   // TODO 6: Move all game objects of a single type based on speeds
+  for (var i = 0; i < objectList.length; i++) {
+    var currentObject = objectList[i];
+    currentObject.x += currentObject.speedX - levelSpeed;
+  }
 }
 
 function handleProjectileCollisions() {
