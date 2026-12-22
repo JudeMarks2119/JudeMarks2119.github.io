@@ -21,8 +21,8 @@ function moveScenery() {
 
 function generateLevel() {
   // TODO 3: Generate the current level's game objects
-  for (var i = 0; i < gameObjects.length; i++) {
-    var currentObject = gameObjects[i];
+  for (var i = 0; i < currentLevel.gameObjects.length; i++) {
+    var currentObject = currentLevel.gameObjects[i];
     create(currentObject);
     console.log(currentObject.type, currentObject.kind);
   }
@@ -54,18 +54,32 @@ function filterObjects(type) {
     }
   }
   return matchingObjects;
+  console.log(matchingObjects);
 }
 
 function moveGameObjects(objectList) {
   // TODO 6: Move all game objects of a single type based on speeds
   for (var i = 0; i < objectList.length; i++) {
     var currentObject = objectList[i];
-    currentObject.x += currentObject.speedX - levelSpeed;
+    currentObject.x += currentObject.speedX - currentLevel.speed;
   }
 }
 
 function handleProjectileCollisions() {
   // TODO 8: Handle collisions between projectiles and enemies
+  for (var i = 0; i < gameObjects.length; i++) {
+    var currentObject = gameObjects[i];
+
+    for (var j = 0; j < projectiles.length; j++) {
+      var currentProjectile = projectiles[j];
+
+      if (
+        isCollidingWithProjectile(currentProjectile, currentObject) === true
+      ) {
+        handleProjectileObjectCollision(j, i);
+      }
+    }
+  }
 }
 
 function handleHallebotGenericCollisions() {
